@@ -5,15 +5,8 @@ import br.edu.senai.fatesg.ads3.car_repair.business.mecanicos.MecanicoModel;
 import br.edu.senai.fatesg.ads3.car_repair.business.usuarios.UsuarioModel;
 import br.edu.senai.fatesg.ads3.car_repair.business.veiculos.VeiculoModel;
 import br.edu.senai.fatesg.ads3.car_repair.core.domains.BaseModel;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
+import jakarta.persistence.*;
+
 import java.util.Date;
 import lombok.Data;
 
@@ -25,19 +18,19 @@ public class OrdemDeServicoModel extends BaseModel {
     @Column(name = "numero", length = 20)
     private String numero;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id")
     private ClienteModel cliente;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "veiculo_id")
     private VeiculoModel veiculo;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_responsavel_id")
     private UsuarioModel usuarioResponsavel;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "mecanico_responsavel_id")
     private MecanicoModel mecanicoResponsavel;
 

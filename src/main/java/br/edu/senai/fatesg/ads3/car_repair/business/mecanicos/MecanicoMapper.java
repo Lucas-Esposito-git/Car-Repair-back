@@ -22,7 +22,7 @@ public class MecanicoMapper implements IMecanicoMapper {
         if (dto == null) return null;
         MecanicoModel model = new MecanicoModel();
         model.setId(dto.getId());
-        model.setAtivo(dto.isActive());
+        model.setAtivo(true);
         model.setNome(dto.getNome());
         model.setEspecialidade(dto.getEspecialidade());
         model.setTelefone(dto.getTelefone());

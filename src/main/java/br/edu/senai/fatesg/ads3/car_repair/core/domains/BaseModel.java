@@ -24,7 +24,7 @@ import lombok.Data;
 public abstract class BaseModel {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "id", insertable = false, updatable = false)
+    @Column(name = "id", updatable = false, unique = true)
     private UUID id;
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "data_hora_criacao")

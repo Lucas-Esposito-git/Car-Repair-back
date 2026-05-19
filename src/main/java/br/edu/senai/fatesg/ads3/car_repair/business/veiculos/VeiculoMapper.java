@@ -27,7 +27,7 @@ public class VeiculoMapper implements IVeiculoMapper {
         if (dto == null) return null;
         VeiculoModel model = new VeiculoModel();
         model.setId(dto.getId());
-        model.setAtivo(dto.isActive());
+        model.setAtivo(true);
         model.setPlaca(dto.getPlaca());
         model.setMarca(dto.getMarca());
         model.setModelo(dto.getModelo());

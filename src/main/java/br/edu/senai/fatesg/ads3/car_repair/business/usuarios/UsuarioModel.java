@@ -26,7 +26,9 @@ public class UsuarioModel extends BaseModel {
     @Column(name = "perfil", length = 20)
     private PerfilUsuario perfil;
 
-    // Senha armazenada como hash — nunca expor no DTO
     @Column(name = "senha_hash")
     private String senhaHash;
+
+    @Column(name = "ativo", nullable = false)
+    private boolean ativo = true;
 }
